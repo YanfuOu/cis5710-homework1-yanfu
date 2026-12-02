@@ -118,9 +118,10 @@ with open("m5out/stats.txt") as f:
     print(f"IPC             = {insts / cycles:.3f}")
     print(f"MPKI            = {1000 * mispredicts / insts:.3f}")
 
-    # sample code for reading your own counters
-    #tagMatches = stat(r"BranchPred\.tagMatches", stat_lines)
-    #tagMismatches = stat(r"BranchPred\.tagMismatches", stat_lines)
-    #print(f"Tag Matches     = {int(tagMatches)}")
-    #print(f"Tag Mismatches  = {int(tagMismatches)}")
+    # gem5 names the stat from the SimObject path, e.g.
+    # ...branchPred.conditionalBranchPred.tagMatches
+    tagMatches = stat(r"\.tagMatches$", stat_lines)
+    tagMismatches = stat(r"\.tagMismatches$", stat_lines)
+    print(f"Tag Matches     = {int(tagMatches)}")
+    print(f"Tag Mismatches  = {int(tagMismatches)}")
     pass
